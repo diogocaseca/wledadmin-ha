@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.1
+
+- Corrigido: aviso falso de que a trava de OTA não foi religada depois de atualizar o
+  firmware.
+- Corrigido: uma falha de leitura ao desligar a trava de OTA podia deixá-la desligada sem
+  aviso. Agora nada é enviado e a trava é religada.
+- Se o firmware foi atualizado e só a trava ficou em dúvida, o dispositivo aparece como
+  **conferir**, e a atualização dos próximos continua.
+- A tela de recuperação lê o estado real da trava e explica que restaurar não muda a versão
+  do firmware.
+- A página de cada dispositivo mostra se a **Trava de OTA** está ligada.
+- wledadmin 0.8.1.
+
 ## 0.8.0
 
 - Atualização de firmware: nova opção **Apagar as luzes durante a atualização**, marcada
