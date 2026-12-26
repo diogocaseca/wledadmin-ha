@@ -2,7 +2,7 @@
 # têm pacotes prontos (wheels) para amd64 e aarch64 nela, então o build no HA é rápido.
 FROM python:3.12-slim-bookworm
 
-# Versão (tag) do wledadmin instalada. Mantenha igual à "version" do config.yaml.
+# Versão (tag) do wledadmin instalada (a "version" do config.yaml é a do App e pode estar à frente).
 ARG WLEDADMIN_VERSION=0.8.1
 ARG WLEDADMIN_SOURCE=https://github.com/diogocaseca/wledadmin/archive/refs/tags/v${WLEDADMIN_VERSION}.tar.gz
 

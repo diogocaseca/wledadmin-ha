@@ -1,12 +1,16 @@
 name: WLED Admin
 # Ao lançar uma versão nova do wledadmin: crie a tag lá, atualize WLEDADMIN_VERSION no
-# Dockerfile e esta versão (e o CHANGELOG.md).
-version: "0.8.1"
+# Dockerfile e esta versão (e o CHANGELOG.md). Mudança só no App: suba só esta versão (uma
+# imagem já publicada nunca é sobrescrita).
+version: "0.8.2"
 slug: wledadmin
 description: >-
   Painel para administrar vários dispositivos WLED: status, ações em massa, backup e
   restauração, e atualização de firmware em lote.
 url: https://github.com/diogocaseca/wledadmin-ha
+# Imagem pronta, publicada pelo GitHub Actions (.github/workflows/build.yaml). Para testar
+# mudanças com build local no HA, comente esta linha.
+image: ghcr.io/diogocaseca/wledadmin
 arch:
   - amd64
   - aarch64

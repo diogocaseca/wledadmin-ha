@@ -1,5 +1,7 @@
 # wledadmin-ha
 
+[![Build](https://github.com/diogocaseca/wledadmin-ha/actions/workflows/build.yaml/badge.svg)](https://github.com/diogocaseca/wledadmin-ha/actions/workflows/build.yaml)
+
 Repositório de **App** do Home Assistant para o
 [wledadmin](https://github.com/diogocaseca/wledadmin), um painel para administrar vários
 dispositivos WLED: descoberta, status, ações em massa, backup e restauração, e atualização
@@ -17,8 +19,8 @@ Apps; nesse caso, use o Docker descrito no repositório do wledadmin).
 4. Abra pela barra lateral. Depois, troque a senha do acesso direto (porta 8000, login
    inicial `admin`/`admin`) em **Configurações → Conta de administrador**.
 
-O build é feito no próprio Home Assistant na instalação e nas atualizações (alguns minutos
-num Raspberry Pi).
+A imagem já vem pronta do GitHub (`ghcr.io/diogocaseca/wledadmin`), então instalar e
+atualizar é só o download.
 
 ## Arquiteturas
 
@@ -40,7 +42,12 @@ ODROID, Home Assistant Green/Yellow).
 1. No repositório do wledadmin: suba a versão, crie a tag `vX.Y.Z` e faça o push.
 2. Aqui: atualize `WLEDADMIN_VERSION` em `wledadmin/Dockerfile`, a `version` em
    `wledadmin/config.yaml` e o `wledadmin/CHANGELOG.md`.
-3. Faça o push. O Home Assistant mostra a atualização disponível.
+3. Faça o push. O workflow **Build** monta, assina e publica as imagens `amd64` e `aarch64`
+   (cerca de 3 minutos), e o Home Assistant mostra a atualização disponível. Se a atualização
+   aparecer antes de a imagem ficar pronta e der erro, tente de novo depois.
+
+Uma versão já publicada nunca é sobrescrita: para mudar a imagem, suba a `version` do
+`config.yaml`, mesmo que o wledadmin continue o mesmo.
 
 ## Licença
 

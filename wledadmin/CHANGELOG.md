@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.2
+
+- O Home Assistant passa a baixar a imagem pronta do app (`ghcr.io/diogocaseca/wledadmin`,
+  `amd64` e `aarch64`), em vez de montá-la no próprio aparelho: instalar e atualizar fica
+  mais rápido. Dados e configurações não mudam.
+- wledadmin 0.8.1 (sem mudanças).
+
 ## 0.8.1
 
 - Corrigido: aviso falso de que a trava de OTA não foi religada depois de atualizar o
